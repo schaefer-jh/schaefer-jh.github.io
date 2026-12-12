@@ -11,5 +11,4 @@ image: /static/img/pub/2025_bamberger.jpg
 tags:
 - Amyloid & Proteinopathy
 key: false
-image_credit: Figure 2 of the author manuscript (PMC13242786)
 ---
