@@ -4,7 +4,6 @@ title: "Jan-Hannes Schäfer"
 heading: "Jan-Hannes Schäfer"
 subheading: "Structural biology of protein assemblies in their cellular context"
 banner: /static/img/research/banner-amyloid.jpg
-banner_credit: "Transthyretin amyloid, rendered in Blender"
 ---
 
 I am a structural biologist at [Scripps Research](https://www.scripps.edu), where I am a
