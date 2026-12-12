@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------
+# Site settings
+# Flip `lab_mode` to true once the lab starts: the navbar then shows
+# the lab name and the "people" page appears in the navigation.
+# ---------------------------------------------------------------
+title: "Jan-Hannes Schäfer"
+lab_name: "Schäfer Lab"
+lab_mode: false
+tagline: "Structural biology of protein assemblies in their cellular context"
+description: "Jan-Hannes Schäfer, structural biologist at Scripps Research: cryo-EM and cryo-ET of amyloids, membrane proteins and lipid-metabolism enzymes."
+url: "https://jhschaefer.de"
+author: "Jan-Hannes Schäfer"
+
+# Name variants that get bolded in author lists by scripts/add_publication.py
+self_names: ["Schäfer", "Schaefer", "Schafer"]
+self_orcid: "0000-0001-8163-1629"
+
+permalink: pretty
+markdown: kramdown
+kramdown:
+  parse_block_html: false
+
+plugins:
+  - jekyll-sitemap
+
+collections:
+  publications:
+    output: false
+  members:
+    output: false
+  news:
+    output: false
+
+exclude:
+  - .venv/
+  - scripts/
+  - _inbox/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .jekyll-cache/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }

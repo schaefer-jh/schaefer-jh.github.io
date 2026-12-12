@@ -1,0 +1,80 @@
+name: Add publication
+
+# Two ways to add a paper without a computer setup:
+#  1. Actions tab → "Add publication" → Run workflow → paste the DOI (figure optional).
+#  2. On github.com, open the _inbox/ folder → Add file → Upload files, and upload the figure
+#     named after the DOI with "/" replaced by "_", e.g. 10.1107_S2053230X26003675.png
+# Either way the entry is created (or the preprint entry is upgraded to the journal version),
+# committed, and the site is rebuilt.
+
+on:
+  workflow_dispatch:
+    inputs:
+      doi:
+        description: "DOI (journal or preprint), e.g. 10.1107/S2053230X26003675"
+        required: true
+      image_url:
+        description: "Optional: link to a figure image (or upload it to _inbox/ instead)"
+        required: false
+      tags:
+        description: 'Optional: topic tags, comma-separated (see _data/publication_tags.yml)'
+        required: false
+      note:
+        description: 'Optional: note such as "Under revision at Nat. Commun."'
+        required: false
+      corresponding:
+        description: "I am a corresponding author"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["_inbox/**"]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow
+
+      - name: Add from DOI
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DOI: ${{ inputs.doi }}
+          IMAGE: ${{ inputs.image_url }}
+          TAGS: ${{ inputs.tags }}
+          NOTE: ${{ inputs.note }}
+          CORR: ${{ inputs.corresponding }}
+        run: |
+          args=("$DOI")
+          [ -n "$IMAGE" ] && args+=(--image "$IMAGE")
+          [ -n "$NOTE" ] && args+=(--note "$NOTE")
+          [ "$CORR" = "true" ] && args+=(--corresponding)
+          if [ -n "$TAGS" ]; then
+            IFS=',' read -ra T <<< "$TAGS"; args+=(--tags); for t in "${T[@]}"; do args+=("$(echo "$t" | xargs)"); done
+          fi
+          python scripts/add_publication.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Add from uploaded figures
+        if: github.event_name == 'push'
+        run: python scripts/add_publication.py --inbox _inbox | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _publications static/img/pub _inbox
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Add/update publication via workflow"
+          git push
+          # Pushes made by this workflow don't trigger other workflows, so start the deploy explicitly.
+          gh workflow run pages.yml --ref main

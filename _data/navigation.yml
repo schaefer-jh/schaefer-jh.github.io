@@ -1,0 +1,18 @@
+# Top navigation. `lab_only: true` entries appear only when lab_mode is on.
+- name: research
+  link: /research/
+- name: publications
+  link: /publications/
+- name: software
+  link: /software/
+- name: gallery
+  link: /gallery/
+- name: people
+  link: /people/
+  lab_only: true
+- name: cv
+  link: /cv/
+- name: join
+  link: /join/
+- name: contact
+  link: /contact/

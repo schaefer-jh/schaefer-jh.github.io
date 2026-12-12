@@ -1,0 +1,14 @@
+---
+title: Helical reconstruction of amyloids in *cryoSPARC*
+authors: '**Schaefer JH**&#35;, O''Neill RT, Donnelly JP, Powers ET, Kelly JW, Lander GC'
+journal: Acta Cryst. F
+citation: 82(7), 252-261
+pub_date: '2026-06-09'
+doi: 10.1107/s2053230x26003675
+pmid: 42261642
+pmcid: PMC13335050
+tags:
+- Amyloid & Proteinopathy
+- Cryo-EM Methods
+key: true
+---

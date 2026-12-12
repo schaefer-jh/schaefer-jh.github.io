@@ -1,0 +1,87 @@
+{%- assign brand = site.title -%}
+{%- if site.lab_mode -%}{%- assign brand = site.lab_name -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.title and page.title != brand %}
+  <title>{{ page.title }} | {{ brand }}</title>
+  {%- else %}
+  <title>{{ brand }}</title>
+  {%- endif %}
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="author" content="{{ site.author }}">
+  <meta property="og:title" content="{{ page.title | default: brand }}">
+  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {%- if page.banner %}
+  <meta property="og:image" content="{{ page.banner | absolute_url }}">
+  {%- endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.author }}",
+    "jobTitle": "{{ site.data.profile.position }}",
+    "affiliation": {"@type": "Organization", "name": "{{ site.data.profile.institution }}"},
+    "url": "{{ site.url }}",
+    "sameAs": [{% for l in site.data.profile.links %}"{{ l.url }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">{{ brand }}</a>
+      <button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">&#9776;</button>
+      <nav id="nav" class="nav">
+        {%- for link in site.data.navigation %}
+          {%- if link.lab_only and site.lab_mode != true %}{% continue %}{% endif %}
+          <a href="{{ link.link }}"{% if page.url == link.link %} aria-current="page"{% endif %}>{{ link.name }}</a>
+        {%- endfor %}
+      </nav>
+    </div>
+  </header>
+
+  {%- if page.banner %}
+  <section class="banner{% if page.layout == 'home' %} banner-tall{% endif %}" style="background-image: url('{{ page.banner }}');">
+    <div class="banner-shade"></div>
+    <div class="wrap banner-text">
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {%- if page.subheading %}<p>{{ page.subheading }}</p>{% endif %}
+    </div>
+    {%- if page.banner_credit %}<span class="banner-credit">{{ page.banner_credit }}</span>{% endif %}
+  </section>
+  {%- endif %}
+
+  <main id="main" class="wrap content">
+    {%- unless page.banner %}<h1 class="page-title">{{ page.heading | default: page.title }}</h1>{% endunless %}
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>{{ site.author }}</strong><br>
+        {{ site.data.profile.position }} · {{ site.data.profile.institution }}<br>
+        {{ site.data.profile.email }}
+      </div>
+      <div class="footer-links">
+        {%- for l in site.data.profile.links %}
+        <a href="{{ l.url }}" rel="me noopener" target="_blank">{{ l.name }}</a>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="wrap footer-note">© {{ site.time | date: "%Y" }} {{ site.author }} · All images are original renders unless noted.</div>
+  </footer>
+  <script>
+    const b = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+name: Check for new publications
+
+# Every Monday: compare ORCID with the website and look for preprints that got published.
+# Opens (or updates) one issue labeled "publications", so GitHub emails you. Close it when done.
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Compare ORCID with the site
+        run: python scripts/check_orcid.py > report.md
+      - name: Open or update issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s report.md ]; then echo "Website is in sync with ORCID."; exit 0; fi
+          gh label create publications --color 23758a --force >/dev/null
+          n=$(gh issue list --label publications --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file report.md
+          else
+            gh issue create --title "New publications to add to the website" --label publications --body-file report.md
+          fi

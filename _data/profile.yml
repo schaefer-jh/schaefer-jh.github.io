@@ -1,0 +1,22 @@
+# Contact details and profile links used in the footer, contact page and home page.
+position: "Walter Benjamin Postdoctoral Fellow"
+institution: "Scripps Research"
+department: "Department of Integrative Structural & Computational Biology"
+labs: "Grotjahn & Kelly laboratories"
+email: "jschaefer (at) scripps.edu"
+address:
+  - "The Scripps Research Institute"
+  - "10550 N. Torrey Pines Rd., HZ-112"
+  - "San Diego, CA 92121, USA"
+headshot: /static/img/members/schaefer.jpg
+links:
+  - name: ORCID
+    url: https://orcid.org/0000-0001-8163-1629
+  - name: Google Scholar
+    url: https://scholar.google.com/citations?user=WU_v79sAAAAJ
+  - name: Bluesky
+    url: https://bsky.app/profile/jhschaef.bsky.social
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/jan-hannes-schaefer
+  - name: GitHub
+    url: https://github.com/schaefer-jh

@@ -1,0 +1,8 @@
+# Topic filters on the publications page. Use these exact names in a paper's `tags:`.
+- name: "Amyloid & Proteinopathy"
+- name: "Membrane Proteins"
+- name: "Lipid Metabolism"
+- name: "Membrane Trafficking"
+- name: "Immune Signaling"
+- name: "Cryo-EM Methods"
+- name: "Cryo-ET & Cellular Context"

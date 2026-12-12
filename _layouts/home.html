@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<div class="home-grid">
+  <div class="home-intro">
+    {{ content }}
+  </div>
+  <aside class="home-side">
+    <img class="headshot" src="{{ site.data.profile.headshot }}" alt="Portrait of {{ site.author }}">
+    <p><strong>{{ site.author }}, PhD</strong><br>
+      {{ site.data.profile.position }}<br>
+      {{ site.data.profile.institution }}, {{ site.data.profile.labs }}</p>
+    <p class="profile-links">
+      {%- for l in site.data.profile.links %}<a href="{{ l.url }}" rel="me noopener" target="_blank">{{ l.name }}</a>{% endfor %}
+    </p>
+  </aside>
+</div>
+
+<h2>News</h2>
+<ul class="news">
+  {%- assign items = site.news | sort: "date" | reverse %}
+  {%- for item in items limit: 6 %}
+  <li><time>{{ item.date | date: "%b %Y" }}</time> <span>{{ item.content | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+  {%- endfor %}
+</ul>
+
+<h2>Recent publications</h2>
+{%- assign recent = site.publications | sort: "pub_date" | reverse %}
+<div class="pub-cards">
+  {%- for p in recent limit: 3 %}
+  <a class="pub-card" href="/publications/#{{ p.slug }}">
+    {%- if p.image %}<img src="{{ p.image }}" alt="" loading="lazy">{% endif %}
+    <span class="pub-card-title">{{ p.title | markdownify | strip_html }}</span>
+    <span class="pub-card-venue">{% if p.journal %}{{ p.journal }}{% else %}{{ p.preprint_server | default: "Preprint" }}{% endif %}, {{ p.pub_date | date: "%Y" }}</span>
+  </a>
+  {%- endfor %}
+</div>
+<p><a href="/publications/">All publications →</a></p>

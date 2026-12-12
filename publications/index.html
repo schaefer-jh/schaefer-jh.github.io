@@ -1,0 +1,79 @@
+---
+title: Publications
+layout: default
+description: "Peer-reviewed papers and preprints by Jan-Hannes Schäfer."
+---
+<p class="lead">
+  <strong>Bold</strong> marks me; &#42; equal contribution; &#35; corresponding author.
+  For a full, automatically updated record, see
+  <a href="https://orcid.org/{{ site.self_orcid }}">ORCID</a> or
+  <a href="https://scholar.google.com/citations?user=WU_v79sAAAAJ">Google Scholar</a>.
+</p>
+
+<div class="filters" role="group" aria-label="Filter publications">
+  <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+  <button class="chip" data-filter="key" aria-pressed="false">First / corresponding author</button>
+  {%- for tag in site.data.publication_tags %}
+  <button class="chip" data-tag="{{ tag.name }}" aria-pressed="false">{{ tag.name }}</button>
+  {%- endfor %}
+</div>
+<p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+{%- assign pubs = site.publications | sort: "pub_date" | reverse %}
+{%- assign current_year = "" %}
+{%- for p in pubs %}
+  {%- assign year = p.pub_date | date: "%Y" %}
+  {%- if year != current_year %}
+  <h2 class="year" data-year="{{ year }}">{{ year }}</h2>
+  {%- assign current_year = year %}
+  {%- endif %}
+<article class="pub" id="{{ p.slug }}" data-key="{{ p.key | default: false }}" data-tags="{{ p.tags | join: '|' }}" data-year="{{ year }}">
+  <div class="pub-img">
+    {%- if p.image %}<img src="{{ p.image }}" alt="Key figure: {{ p.title | markdownify | strip_html | strip }}" loading="lazy">{% endif %}
+  </div>
+  <div class="pub-body">
+    <h3>{{ p.title | markdownify | remove: '<p>' | remove: '</p>' }}</h3>
+    <p class="authors">{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+    <p class="venue">
+      {%- if p.journal %}<em>{{ p.journal }}</em>{% if p.citation %} {{ p.citation }}{% endif %}{% else %}<em>{{ p.preprint_server | default: "Preprint" }}</em>{% endif %}, {{ year }}
+      {%- if p.note %} · <span class="note">{{ p.note }}</span>{% endif %}
+    </p>
+    <p class="pub-links">
+      {%- if p.doi %}<a href="https://doi.org/{{ p.doi }}">Journal</a>{% endif %}
+      {%- if p.preprint_doi %}<a href="https://doi.org/{{ p.preprint_doi }}">{{ p.preprint_server | default: "Preprint" }}</a>{% endif %}
+      {%- if p.pmid %}<a href="https://pubmed.ncbi.nlm.nih.gov/{{ p.pmid }}/">PubMed</a>{% endif %}
+      {%- if p.pdf %}<a href="{{ p.pdf }}">PDF</a>{% endif %}
+      {%- for code in p.pdbs %}<a href="https://www.rcsb.org/structure/{{ code }}">PDB {{ code }}</a>{% endfor %}
+      {%- for code in p.emdbs %}<a href="https://www.ebi.ac.uk/emdb/EMD-{{ code }}">EMD-{{ code }}</a>{% endfor %}
+      {%- for code in p.empiar %}<a href="https://www.ebi.ac.uk/empiar/EMPIAR-{{ code }}/">EMPIAR-{{ code }}</a>{% endfor %}
+      {%- for g in p.github %}<a href="https://github.com/{{ g }}">GitHub</a>{% endfor %}
+      {%- for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}
+    </p>
+    {%- if p.tags %}<p class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+  </div>
+</article>
+{%- endfor %}
+
+<script>
+(() => {
+  const chips = document.querySelectorAll('.filters .chip');
+  const pubs = document.querySelectorAll('article.pub');
+  const years = document.querySelectorAll('h2.year');
+  const status = document.getElementById('filter-status');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+    c.classList.add('active'); c.setAttribute('aria-pressed', 'true');
+    let shown = 0;
+    pubs.forEach(p => {
+      let ok = true;
+      if (c.dataset.filter === 'key') ok = p.dataset.key === 'true';
+      if (c.dataset.tag) ok = p.dataset.tags.split('|').includes(c.dataset.tag);
+      p.hidden = !ok; if (ok) shown++;
+    });
+    years.forEach(y => {
+      y.hidden = ![...pubs].some(p => !p.hidden && p.dataset.year === y.dataset.year);
+    });
+    status.textContent = shown + ' publications shown';
+  }));
+})();
+</script>

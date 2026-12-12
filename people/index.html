@@ -1,0 +1,27 @@
+---
+title: People
+heading: People
+---
+{%- comment -%}
+Only linked from the navigation when lab_mode is true in _config.yml.
+Add one file per person in _members/ (see _members/schaefer.md). Lower `order` comes first.
+{%- endcomment -%}
+{%- assign groups = "PI,Postdoc,Graduate Student,Staff,Undergraduate,Alumni" | split: "," %}
+{%- assign people = site.members | sort: "order" %}
+{%- for g in groups %}
+  {%- assign members = people | where: "position", g %}
+  {%- if members.size > 0 %}
+  <h2>{% if g == "PI" %}Principal Investigator{% else %}{{ g }}{% if members.size > 1 and g != "Staff" and g != "Alumni" %}s{% endif %}{% endif %}</h2>
+  <div class="cards">
+    {%- for m in members %}
+    <div class="card">
+      {%- if m.image %}<img class="headshot" src="{{ m.image }}" alt="{{ m.name }}">{% endif %}
+      <h3>{{ m.name }}</h3>
+      {%- if m.title %}<p>{{ m.title }}</p>{% endif %}
+      {{ m.content | markdownify }}
+      {%- if m.orcid %}<a href="https://orcid.org/{{ m.orcid }}">ORCID</a>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+{%- endfor %}

@@ -1,0 +1,48 @@
+# Research themes shown on /research/, in this order. `text` is Markdown.
+- title: Amyloid in its cellular and tissue context
+  image: /static/img/gallery/attr-amyloid-promo-art3.jpg
+  alt: Render of transthyretin amyloid fibrils
+  text: |
+    Transthyretin (TTR) amyloidosis causes progressive heart failure. Together with the Kelly and
+    Grotjahn labs, I study patient-derived ATTR fibrils and the tissue they deposit in, using
+    helical reconstruction and 3D imaging of cardiac tissue. I coupled these pipelines to microfluidics
+    to capture the **nascent amyloid interactome**: the cellular proteins that engage amyloid while it forms.
+
+    Key work: [cardiac ATTR tissue](/publications/#2026_donnelly) ·
+    [TTR denaturation pathway](/publications/#2026_jaeger) ·
+    [tailocin contaminants](/publications/#2026_schaefer)
+- title: Membrane machines of lipid metabolism
+  image: /static/img/gallery/spot-orm2-glacier-ceramides.jpg
+  alt: Render of the SPOTS complex with ceramides
+  text: |
+    Sphingolipids such as ceramide are essential membrane building blocks, and their synthesis is
+    tightly regulated. I determined structures of the yeast **SPOTS** complex (serine
+    palmitoyltransferase with its Orm regulators) bound to ceramide, and of **ceramide synthase**,
+    revealing how the pathway senses and controls its own products. Related work covers lysosomal
+    **GCase–LIMP-2**, **P-glycoprotein** and the ABC transporter **MsbA**.
+
+    Key work: [ceramide synthase (NSMB)](/publications/#2024_schaefer) ·
+    [SPOTS (Nat. Commun.)](/publications/#2023_schaefer) ·
+    [Orm2 (Cell Rep.)](/publications/#2024_koerner)
+- title: Filaments in immune signaling and membrane trafficking
+  image: /static/img/gallery/tlr4-render-v4.jpg
+  alt: Render of TIRAP filaments at the membrane
+  text: |
+    Innate immune receptors signal through helical adaptor filaments. With the Piehler lab I resolved
+    the ultrastructural organization of **TIRAP filaments**. Earlier work on the **Mon1–Ccz1** Rab GEF
+    complexes showed how endosome maturation is controlled.
+
+    Key work: [TIRAP filaments](/publications/#2025_felker) ·
+    [Mon1–Ccz1–Bulli](/publications/#2023_herrmann)
+- title: Cryo-EM methods
+  image: /static/img/gallery/dm-ha-trimer.jpg
+  alt: Render of a protein embedded in detergent at the air-water interface
+  text: |
+    Difficult samples need better tools. I developed surface-modification and detergent strategies
+    that overcome preferred particle orientation, led development of the CNN-based **CryoSift**
+    for automated 2D class selection, and published a practical guide to **helical reconstruction of
+    amyloids in cryoSPARC**.
+
+    Key work: [DM at the air–water interface](/publications/#2026_rafiq) ·
+    [CryoSift](/publications/#2025_schaefer) ·
+    [helical reconstruction](/publications/#2026_schaefer_2) · [Software →](/software/)
