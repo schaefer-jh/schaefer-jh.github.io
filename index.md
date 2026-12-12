@@ -22,4 +22,4 @@ during my PhD with [Arne Moeller](https://moeller-lab.com/) (University of Osnab
 cryo-EM methods with [Gabriel Lander](https://www.lander-lab.com/) at Scripps, including the
 neural-network tool [CryoSift](/software/) for automated 2D class selection.
 
-I am building toward an independent research group. [Research →](/research/)
+[More about my research →](/research/)

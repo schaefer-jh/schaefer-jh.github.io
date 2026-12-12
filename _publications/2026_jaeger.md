@@ -11,4 +11,8 @@ image: /static/img/pub/2026_jaeger.jpg
 tags:
 - Amyloid & Proteinopathy
 key: false
+pdbs:
+- 9ZDY
+emdbs:
+- '74078'
 ---

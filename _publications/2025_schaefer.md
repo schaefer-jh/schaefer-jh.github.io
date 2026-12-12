@@ -9,6 +9,7 @@ preprint_doi: 10.1101/2025.07.28.667259
 preprint_server: bioRxiv
 pmid: 41201048
 pmcid: PMC12810319
+image: /static/img/pub/2025_schaefer.jpg
 tags:
 - Cryo-EM Methods
 key: true

@@ -12,4 +12,11 @@ tags:
 - Lipid Metabolism
 - Membrane Proteins
 key: true
+pdbs:
+- 8QOF
+- 8QOG
+emdbs:
+- '18533'
+- '18536'
+- '18537'
 ---

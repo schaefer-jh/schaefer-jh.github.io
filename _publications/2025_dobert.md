@@ -12,4 +12,11 @@ tags:
 - Lipid Metabolism
 - Membrane Proteins
 key: false
+pdbs:
+- 9FJF
+emdbs:
+- '50502'
+- '50936'
+- '50937'
+- '50938'
 ---

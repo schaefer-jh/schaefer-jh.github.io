@@ -19,6 +19,9 @@ built and deployed by GitHub Actions. Design follows the
 | News | `_news/*.md` (one short file per item) |
 | Gallery | `_data/gallery.yml`, images in `static/img/gallery/` |
 | Lab members (when lab_mode is on) | `_members/*.md` |
+| Logo (header glasses, footer full logo) | `_includes/logo-glasses.svg`, `_includes/logo-full.svg` |
+| Favicon | `favicon.ico`, `static/img/favicon.svg`, `static/img/apple-touch-icon.png` |
+| Hidden pages (Join, People) | `published: false` in their front matter |
 | CV PDF | `static/pdf/JHSchaefer_CV.pdf` (button appears when the file exists) |
 
 ## Adding a publication
@@ -36,14 +39,15 @@ Pick whichever is handiest:
        --tags "Cryo-EM Methods" --corresponding
    ```
 
-The script fetches everything from Crossref (and PubMed IDs), bolds your name, resizes the
-figure, and marks the paper as "key" if you are first or last author. Adding the **journal DOI of
+The script fetches everything from Crossref (and PubMed IDs), finds deposited structures (PDB
+entries via RCSB and EMDB maps via EBI, for both the journal and preprint DOI), bolds your name,
+resizes the figure, and marks the paper as "key" if you are first or last author. Adding the **journal DOI of
 a paper whose preprint is already listed updates that entry** instead of duplicating it, keeping
 your figure and tags. Afterwards you can hand-edit the file, e.g. add `&#42;` (equal contribution),
-`pdbs:`, `emdbs:`, `github:` or `links:`.
+`empiar:`, `github:`, `links:` or `image_credit:` (shown under a figure taken from a journal).
 
-Every Monday, *Check for new publications* compares the site with ORCID and opens an issue
-listing missing papers and preprints that have since been published.
+Every Monday, *Check for new publications* adds newly released PDB/EMDB entries, compares the site
+with ORCID, and opens an issue listing missing papers and preprints that have since been published.
 
 ## Preview locally
 
@@ -52,8 +56,10 @@ bundle install
 bundle exec jekyll serve      # http://localhost:4000
 ```
 
-## Growing into a lab
+## Growing into a lab (later)
 
-Set `lab_mode: true` in `_config.yml`: the navbar shows "Schäfer Lab" and a *people* page
-appears. Add one file per person in `_members/` (position: PI, Postdoc, Graduate Student, Staff,
+The *Join* and *People* pages exist but are not published. When the time comes: remove
+`published: false` from `join/index.md` and `people/index.html`, delete `hidden: true` for join in
+`_data/navigation.yml`, and set `lab_mode: true` in `_config.yml` (the navbar then shows
+"Schäfer Lab" and the *people* link). Add one file per person in `_members/` (position: PI, Postdoc, Graduate Student, Staff,
 Undergraduate or Alumni).

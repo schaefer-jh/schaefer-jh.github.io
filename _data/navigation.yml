@@ -1,4 +1,5 @@
 # Top navigation. `lab_only: true` entries appear only when lab_mode is on.
+# `hidden: true` keeps a page out of the menu (its page also has `published: false`).
 - name: research
   link: /research/
 - name: publications
@@ -14,5 +15,6 @@
   link: /cv/
 - name: join
   link: /join/
+  hidden: true
 - name: contact
   link: /contact/

@@ -5,6 +5,7 @@ journal: Journal of Cell Science
 citation: 136(12), jcs260889
 pub_date: '2023-06-22'
 doi: 10.1242/jcs.260889
+image: /static/img/pub/2023_grziwa.jpg
 tags:
 - Membrane Trafficking
 key: false

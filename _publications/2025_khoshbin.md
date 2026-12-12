@@ -9,6 +9,7 @@ preprint_doi: 10.1101/2025.06.09.658726
 preprint_server: bioRxiv
 pmid: 40910510
 pmcid: PMC12573927
+image: /static/img/pub/2025_khoshbin.jpg
 tags:
 - Cryo-EM Methods
 key: false

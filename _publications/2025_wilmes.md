@@ -7,7 +7,18 @@ pub_date: '2025-08-29'
 doi: 10.1126/sciadv.adx2893
 pmid: 40864718
 pmcid: PMC12383261
+image: /static/img/pub/2025_wilmes.jpg
 tags:
 - Membrane Trafficking
 key: false
+pdbs:
+- 9RS6
+- 9RS7
+- 9RS8
+- 9RS9
+emdbs:
+- '54211'
+- '54212'
+- '54213'
+- '54214'
 ---

@@ -41,3 +41,6 @@
 - image: /static/img/gallery/dm-ha-trimer.jpg
   caption: "Hemagglutinin trimer in DM"
   paper: 2026_rafiq
+- image: /static/img/gallery/fuzzy-inturned-rab23.jpg
+  caption: "Fuzzy-Inturned and Rab23 on liposomes"
+  paper: 2025_wilmes

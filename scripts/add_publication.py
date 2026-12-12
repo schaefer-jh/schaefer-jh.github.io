@@ -14,6 +14,7 @@ What it does
     already on the site (or the other way round), the existing entry is updated
     instead of creating a duplicate. Your image, tags and notes are kept.
   * Looks up PMID/PMCID when PubMed knows the paper.
+  * Finds deposited structures: PDB entries (RCSB) and EMDB maps (EBI) citing the DOI.
   * Copies the figure to static/img/pub/, resized to at most 1000 px wide (JPEG unless transparent).
 
 Inbox mode: name an image after the DOI with the "/" replaced by "_"
@@ -153,6 +154,60 @@ def pubmed_ids(doi):
         return rec.get("pmid"), rec.get("pmcid")
     except Exception:
         return None, None
+
+
+def _doi_variants(doi):
+    return sorted({doi, doi.lower(), doi.upper(), doi[:doi.index("/") + 1] + doi[doi.index("/") + 1:].upper()})
+
+
+def pdb_ids(doi):
+    """PDB entries whose primary citation is this DOI (RCSB search API)."""
+    q = {"query": {"type": "terminal", "service": "text", "parameters": {
+            "attribute": "rcsb_primary_citation.pdbx_database_id_DOI", "operator": "in",
+            "value": _doi_variants(doi)}},
+         "return_type": "entry", "request_options": {"return_all_hits": True}}
+    req = urllib.request.Request("https://search.rcsb.org/rcsbsearch/v2/query", data=json.dumps(q).encode(),
+                                 headers={"User-Agent": UA, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        body = r.read()
+    return sorted(x["identifier"] for x in (json.loads(body)["result_set"] if body else []))
+
+
+def emdb_ids(doi, pdbs=()):
+    """EMDB maps citing this DOI (EBI Search), plus maps linked to the PDB entries."""
+    ids = set()
+    for v in _doi_variants(doi):
+        d = fetch_json("https://www.ebi.ac.uk/ebisearch/ws/rest/emdb?format=json&size=100&query="
+                       + urllib.parse.quote(f'DOI:"doi:{v}"'))
+        ids |= {e["id"] for e in d.get("entries", [])}
+    for code in pdbs:
+        d = fetch_json(f"https://data.rcsb.org/rest/v1/core/entry/{code}")
+        ids |= set(d.get("rcsb_entry_container_identifiers", {}).get("emdb_ids") or [])
+    return sorted((i.replace("EMD-", "") for i in ids), key=int)
+
+
+def structures(fm):
+    """Look up PDB/EMDB IDs for the journal and the preprint DOI. Network errors -> keep old values."""
+    pdbs, emdbs = set(fm.get("pdbs") or []), set(str(x) for x in (fm.get("emdbs") or []))
+    try:
+        for d in filter(None, (fm.get("doi"), fm.get("preprint_doi"))):
+            p = pdb_ids(d)
+            pdbs |= set(p)
+            emdbs |= set(emdb_ids(d, p))
+    except Exception as e:
+        print(f"  (structure lookup failed: {e})", file=sys.stderr)
+    return sorted(pdbs), sorted(emdbs, key=int)
+
+
+def refresh_structures():
+    changed = []
+    for f, fm, body in load_entries():
+        pdbs, emdbs = structures(fm)
+        if pdbs != (fm.get("pdbs") or []) or emdbs != [str(x) for x in (fm.get("emdbs") or [])]:
+            fm["pdbs"], fm["emdbs"] = pdbs, emdbs
+            write_entry(f, fm, body)
+            changed.append(f"{f.name}: PDB {', '.join(pdbs) or '-'} | EMDB {', '.join(emdbs) or '-'}")
+    print("\n".join(changed) or "structures up to date")
 
 
 def load_entries():
@@ -300,6 +355,7 @@ def add(doi, image=None, tags=None, key=None, note=None, equal=(), corresponding
         fm["note"] = note or None
     if image:
         fm["image"] = save_image(image, path.stem)
+    fm["pdbs"], fm["emdbs"] = structures(fm)
 
     PUB_DIR.mkdir(exist_ok=True)
     write_entry(path, fm, body)
@@ -337,7 +393,12 @@ def main():
     ap.add_argument("--corresponding", nargs="*", default=None,
                     help="surnames of corresponding authors (#); with no names: yourself")
     ap.add_argument("--inbox", help="process images named after DOIs in this folder")
+    ap.add_argument("--refresh-structures", action="store_true",
+                    help="look up PDB/EMDB IDs for every paper (e.g. after a preprint's entries are released)")
     a = ap.parse_args()
+    if a.refresh_structures:
+        refresh_structures()
+        return
     if a.inbox:
         process_inbox(a.inbox)
         return

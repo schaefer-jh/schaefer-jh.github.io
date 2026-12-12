@@ -11,4 +11,11 @@ image: /static/img/pub/2023_herrmann.jpg
 tags:
 - Membrane Trafficking
 key: false
+pdbs:
+- 8C7G
+emdbs:
+- '16457'
+- '16462'
+- '16463'
+- '16464'
 ---

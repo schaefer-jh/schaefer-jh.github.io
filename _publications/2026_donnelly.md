@@ -10,4 +10,12 @@ tags:
 - Amyloid & Proteinopathy
 - Cryo-ET & Cellular Context
 key: false
+pdbs:
+- 9PX6
+- 9PX7
+- 9PX9
+emdbs:
+- '71953'
+- '71960'
+- '71962'
 ---

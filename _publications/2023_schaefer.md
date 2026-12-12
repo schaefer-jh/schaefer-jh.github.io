@@ -14,4 +14,13 @@ tags:
 - Lipid Metabolism
 - Membrane Proteins
 key: true
+pdbs:
+- 8C80
+- 8C81
+- 8C82
+emdbs:
+- '16467'
+- '16468'
+- '16469'
+- '16485'
 ---

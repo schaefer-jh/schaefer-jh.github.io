@@ -7,6 +7,7 @@ pub_date: '2026-06-09'
 doi: 10.1107/s2053230x26003675
 pmid: 42261642
 pmcid: PMC13335050
+image: /static/img/pub/2026_schaefer_2.jpg
 tags:
 - Amyloid & Proteinopathy
 - Cryo-EM Methods

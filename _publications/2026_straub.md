@@ -9,4 +9,8 @@ tags:
 - Cryo-ET & Cellular Context
 key: false
 note: Under revision at Nat. Commun.
+pdbs:
+- 9P0I
+emdbs:
+- '71074'
 ---

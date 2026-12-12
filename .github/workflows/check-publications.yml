@@ -1,6 +1,7 @@
 name: Check for new publications
 
-# Every Monday: compare ORCID with the website and look for preprints that got published.
+# Every Monday: add newly released PDB/EMDB entries, compare ORCID with the website,
+# and look for preprints that got published.
 # Opens (or updates) one issue labeled "publications", so GitHub emails you. Close it when done.
 
 on:
@@ -9,8 +10,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  actions: write
 
 jobs:
   check:
@@ -21,6 +23,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: Pick up newly released PDB/EMDB entries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/add_publication.py --refresh-structures | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _publications
+          if ! git diff --cached --quiet; then
+            git commit -m "Update PDB/EMDB entries"
+            git push
+            gh workflow run pages.yml --ref main
+          fi
       - name: Compare ORCID with the site
         run: python scripts/check_orcid.py > report.md
       - name: Open or update issue
