@@ -42,16 +42,15 @@ description: "Peer-reviewed papers and preprints by Jan-Hannes Schäfer."
       {%- for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}
     </p>
     {%- if p.pdbs or p.emdbs %}
-      {%- comment %} Search both the journal and the preprint DOI, in both letter cases (databases differ). {% endcomment %}
+      {%- comment %} EMDB DOI search (for preprints without a PubMed ID): journal and preprint DOI, both letter cases. {% endcomment %}
       {%- capture dlist %}{% if p.doi %}{{ p.doi }}|{{ p.doi | upcase }}{% endif %}{% if p.preprint_doi %}{% if p.doi %}|{% endif %}{{ p.preprint_doi }}|{{ p.preprint_doi | upcase }}{% endif %}{% endcapture %}
       {%- assign dois = dlist | split: "|" | uniq %}
-      {%- capture rcsb_q %}{"query":{"type":"terminal","service":"text","parameters":{"attribute":"rcsb_primary_citation.pdbx_database_id_DOI","operator":"in","value":["{{ dois | join: '","' }}"]}},"return_type":"entry"}{% endcapture %}
       {%- capture emdb_q %}{% for d in dois %}DOI:"doi:{{ d }}"{% unless forloop.last %} OR {% endunless %}{% endfor %}{% endcapture %}
     <div class="structures">
       {%- if p.pdbs %}
       <p><span class="db">PDB</span>
-        {%- for code in p.pdbs limit: 6 %} <a href="https://www.rcsb.org/structure/{{ code }}">{{ code }}</a>{% unless forloop.last %},{% endunless %}{% endfor %}
-        {%- if p.pdbs.size > 6 %}<span class="more-ids" hidden>, {% for code in p.pdbs offset: 6 %}<a href="https://www.rcsb.org/structure/{{ code }}">{{ code }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span> <button type="button" class="more-btn">+{{ p.pdbs.size | minus: 6 }} more</button>
+        {%- for code in p.pdbs limit: 6 %} <a href="https://www.ebi.ac.uk/pdbe/entry/pdb/{{ code | downcase }}">{{ code }}</a>{% unless forloop.last %},{% endunless %}{% endfor %}
+        {%- if p.pdbs.size > 6 %}<span class="more-ids" hidden>, {% for code in p.pdbs offset: 6 %}<a href="https://www.ebi.ac.uk/pdbe/entry/pdb/{{ code | downcase }}">{{ code }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span> <button type="button" class="more-btn">+{{ p.pdbs.size | minus: 6 }} more</button>
         {%- endif %}</p>
       {%- endif %}
       {%- if p.emdbs %}
@@ -60,9 +59,13 @@ description: "Peer-reviewed papers and preprints by Jan-Hannes Schäfer."
         {%- if p.emdbs.size > 6 %}<span class="more-ids" hidden>, {% for code in p.emdbs offset: 6 %}<a href="https://www.ebi.ac.uk/emdb/EMD-{{ code }}">EMD-{{ code }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span> <button type="button" class="more-btn">+{{ p.emdbs.size | minus: 6 }} more</button>
         {%- endif %}</p>
       {%- endif %}
-      <p class="db-search">Search by DOI:
-        <a href="https://www.rcsb.org/search?request={{ rcsb_q | strip | url_encode }}">RCSB PDB</a> ·
+      <p class="db-search">
+        {%- if p.pmid %}Search by PubMed ID:
+        <a href="https://www.ebi.ac.uk/ebisearch/search?db=pdbe&query=PUBMED%3A{{ p.pmid }}">PDBe</a> ·
+        <a href="https://www.ebi.ac.uk/ebisearch/search?db=emdb&query=PUBMED%3A{{ p.pmid }}">EMDB</a>
+        {%- else %}Search by DOI:
         <a href="https://www.ebi.ac.uk/ebisearch/search?db=emdb&query={{ emdb_q | url_encode }}">EMDB</a>
+        {%- endif %}
       </p>
     </div>
     {%- endif %}

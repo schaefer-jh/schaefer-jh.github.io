@@ -7,6 +7,7 @@ pub_date: '2024-08-01'
 doi: 10.1016/j.celrep.2024.114627
 preprint_doi: 10.1101/2024.01.30.577963
 preprint_server: bioRxiv
+pmid: '39167489'
 image: /static/img/pub/2024_koerner.jpg
 tags:
 - Lipid Metabolism

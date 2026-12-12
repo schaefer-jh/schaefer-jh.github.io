@@ -14,7 +14,7 @@ What it does
     already on the site (or the other way round), the existing entry is updated
     instead of creating a duplicate. Your image, tags and notes are kept.
   * Looks up PMID/PMCID when PubMed knows the paper.
-  * Finds deposited structures: PDB entries (RCSB) and EMDB maps (EBI) citing the DOI.
+  * Finds deposited structures via EBI (PDBe, EMDB) by PubMed ID and DOI, plus RCSB by DOI.
   * Copies the figure to static/img/pub/, resized to at most 1000 px wide (JPEG unless transparent).
 
 Inbox mode: name an image after the DOI with the "/" replaced by "_"
@@ -151,7 +151,13 @@ def pubmed_ids(doi):
             "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/?format=json&tool=site-pubs&ids="
             + urllib.parse.quote(doi))
         rec = d.get("records", [{}])[0]
-        return rec.get("pmid"), rec.get("pmcid")
+        pmid, pmcid = rec.get("pmid"), rec.get("pmcid")
+        if not pmid:
+            e = fetch_json("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&term="
+                           + urllib.parse.quote(f"{doi}[doi]"))
+            ids = e.get("esearchresult", {}).get("idlist", [])
+            pmid = ids[0] if len(ids) == 1 else None
+        return pmid, pmcid
     except Exception:
         return None, None
 
@@ -181,29 +187,60 @@ def emdb_ids(doi, pdbs=()):
                        + urllib.parse.quote(f'DOI:"doi:{v}"'))
         ids |= {e["id"] for e in d.get("entries", [])}
     for code in pdbs:
-        d = fetch_json(f"https://data.rcsb.org/rest/v1/core/entry/{code}")
-        ids |= set(d.get("rcsb_entry_container_identifiers", {}).get("emdb_ids") or [])
+        try:  # unreleased entries return 404
+            d = fetch_json(f"https://data.rcsb.org/rest/v1/core/entry/{code}")
+            ids |= set(d.get("rcsb_entry_container_identifiers", {}).get("emdb_ids") or [])
+        except Exception:
+            pass
     return sorted((i.replace("EMD-", "") for i in ids), key=int)
+
+
+def pdbe_ids(field, value):
+    """PDB IDs from the PDBe search index, e.g. field pubmed_id or citation_doi."""
+    q = urllib.parse.quote(f'{field}:"{value}"')
+    d = fetch_json(f"https://www.ebi.ac.uk/pdbe/search/pdb/select?q={q}&fl=pdb_id&rows=500&wt=json")
+    return {x["pdb_id"].upper() for x in d.get("response", {}).get("docs", [])}
+
+
+def emdb_by_pubmed(pmid):
+    d = fetch_json("https://www.ebi.ac.uk/ebisearch/ws/rest/emdb?format=json&size=100&query="
+                   + urllib.parse.quote(f"PUBMED:{pmid}"))
+    return {e["id"].replace("EMD-", "") for e in d.get("entries", [])}
 
 
 def structures(fm):
     """Look up PDB/EMDB IDs for the journal and the preprint DOI. Network errors -> keep old values."""
     pdbs, emdbs = set(fm.get("pdbs") or []), set(str(x) for x in (fm.get("emdbs") or []))
+    lookups = []
+    if fm.get("pmid"):  # EBI (PDBe, EMDB) by PubMed ID: the most complete source for published papers
+        lookups += [lambda: pdbs.update(pdbe_ids("pubmed_id", fm["pmid"])),
+                    lambda: emdbs.update(emdb_by_pubmed(fm["pmid"]))]
+    for d in filter(None, (fm.get("doi"), fm.get("preprint_doi"))):  # by DOI, also covers preprints
+        lookups += [lambda d=d: [pdbs.update(pdbe_ids("citation_doi", v)) for v in _doi_variants(d)],
+                    lambda d=d: pdbs.update(pdb_ids(d))]
+    for f in lookups:
+        try:
+            f()
+        except Exception as e:
+            print(f"  (a structure lookup failed: {e})", file=sys.stderr)
     try:
         for d in filter(None, (fm.get("doi"), fm.get("preprint_doi"))):
-            p = pdb_ids(d)
-            pdbs |= set(p)
-            emdbs |= set(emdb_ids(d, p))
+            emdbs.update(emdb_ids(d, sorted(pdbs)))
     except Exception as e:
-        print(f"  (structure lookup failed: {e})", file=sys.stderr)
+        print(f"  (EMDB lookup failed: {e})", file=sys.stderr)
     return sorted(pdbs), sorted(emdbs, key=int)
 
 
 def refresh_structures():
     changed = []
     for f, fm, body in load_entries():
+        if fm.get("doi") and not fm.get("pmid"):
+            pmid, pmcid = pubmed_ids(fm["doi"])
+            if pmid:
+                fm["pmid"], fm["pmcid"] = pmid, fm.get("pmcid") or pmcid
+                changed.append(f"{f.name}: PMID {pmid}")
         pdbs, emdbs = structures(fm)
-        if pdbs != (fm.get("pdbs") or []) or emdbs != [str(x) for x in (fm.get("emdbs") or [])]:
+        if pdbs != (fm.get("pdbs") or []) or emdbs != [str(x) for x in (fm.get("emdbs") or [])] or f"{f.name}: PMID" in " ".join(changed):
             fm["pdbs"], fm["emdbs"] = pdbs, emdbs
             write_entry(f, fm, body)
             changed.append(f"{f.name}: PDB {', '.join(pdbs) or '-'} | EMDB {', '.join(emdbs) or '-'}")

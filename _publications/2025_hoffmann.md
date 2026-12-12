@@ -7,6 +7,7 @@ pub_date: '2025-05-01'
 doi: 10.1016/j.str.2025.02.002
 preprint_doi: 10.1101/2024.06.20.599867
 preprint_server: bioRxiv
+pmid: '40056915'
 image: /static/img/pub/2025_hoffmann.jpg
 tags:
 - Membrane Proteins

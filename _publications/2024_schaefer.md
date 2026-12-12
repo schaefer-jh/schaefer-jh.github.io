@@ -7,6 +7,7 @@ pub_date: '2024-11-11'
 doi: 10.1038/s41594-024-01415-2
 preprint_doi: 10.1101/2023.10.24.563787
 preprint_server: bioRxiv
+pmid: '39528796'
 image: /static/img/pub/2024_schaefer.jpg
 tags:
 - Lipid Metabolism
