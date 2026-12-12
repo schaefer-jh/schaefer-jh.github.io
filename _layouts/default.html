@@ -71,7 +71,7 @@
       <a class="footer-logo" href="/" aria-label="Home">{% include logo-full.svg %}</a>
       <div class="footer-contact">
         <strong>{{ site.author }}</strong><br>
-        {{ site.data.profile.position }} · {{ site.data.profile.institution }}<br>
+        {{ site.data.profile.institution }}<br>
         {{ site.data.profile.email }}
       </div>
       <div class="footer-links">
@@ -80,7 +80,7 @@
         {%- endfor %}
       </div>
     </div>
-    <div class="wrap footer-note">© {{ site.time | date: "%Y" }} {{ site.author }} · Structure renders by Jan-Hannes Schäfer; publication figures belong to the respective authors and journals.</div>
+    <div class="wrap footer-note">This website is open source and available on <a href="https://github.com/schaefer-jh/schaefer-jh.github.io">GitHub</a>.</div>
   </footer>
   <script>
     const b = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
