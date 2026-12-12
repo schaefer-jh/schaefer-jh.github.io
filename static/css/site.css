@@ -105,7 +105,7 @@ h2.year { border-bottom: 2px solid var(--line); padding-bottom: .25rem; margin-t
 .tags span { font-size: .75rem; background: var(--bg-soft); color: var(--muted); padding: .1rem .5rem; border-radius: 4px; }
 /* deposited structures */
 .structures { margin-top: .5rem; font-size: .88rem; }
-.structures summary { cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
+.more-btn { font: inherit; font-size: .82rem; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline dotted; }
 .structures p { margin: .3rem 0 0 !important; line-height: 1.7; }
 .structures .db { display: inline-block; min-width: 3.4rem; font-weight: 600; color: var(--muted); }
 .db-search { color: var(--muted); }

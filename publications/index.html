@@ -54,15 +54,24 @@ description: "Peer-reviewed papers and preprints by Jan-Hannes Schäfer."
       {%- assign dois = dlist | split: "|" | uniq %}
       {%- capture rcsb_q %}{"query":{"type":"terminal","service":"text","parameters":{"attribute":"rcsb_primary_citation.pdbx_database_id_DOI","operator":"in","value":["{{ dois | join: '","' }}"]}},"return_type":"entry"}{% endcapture %}
       {%- capture emdb_q %}{% for d in dois %}DOI:"doi:{{ d }}"{% unless forloop.last %} OR {% endunless %}{% endfor %}{% endcapture %}
-    <details class="structures">
-      <summary>Structures: {% if p.pdbs %}{{ p.pdbs.size }} PDB{% endif %}{% if p.pdbs and p.emdbs %} · {% endif %}{% if p.emdbs %}{{ p.emdbs.size }} EMDB{% endif %}</summary>
-      {%- if p.pdbs %}<p><span class="db">PDB</span> {% for code in p.pdbs %}<a href="https://www.rcsb.org/structure/{{ code }}">{{ code }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
-      {%- if p.emdbs %}<p><span class="db">EMDB</span> {% for code in p.emdbs %}<a href="https://www.ebi.ac.uk/emdb/EMD-{{ code }}">EMD-{{ code }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
+    <div class="structures">
+      {%- if p.pdbs %}
+      <p><span class="db">PDB</span>
+        {%- for code in p.pdbs limit: 6 %} <a href="https://www.rcsb.org/structure/{{ code }}">{{ code }}</a>{% unless forloop.last %},{% endunless %}{% endfor %}
+        {%- if p.pdbs.size > 6 %}<span class="more-ids" hidden>, {% for code in p.pdbs offset: 6 %}<a href="https://www.rcsb.org/structure/{{ code }}">{{ code }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span> <button type="button" class="more-btn">+{{ p.pdbs.size | minus: 6 }} more</button>
+        {%- endif %}</p>
+      {%- endif %}
+      {%- if p.emdbs %}
+      <p><span class="db">EMDB</span>
+        {%- for code in p.emdbs limit: 6 %} <a href="https://www.ebi.ac.uk/emdb/EMD-{{ code }}">EMD-{{ code }}</a>{% unless forloop.last %},{% endunless %}{% endfor %}
+        {%- if p.emdbs.size > 6 %}<span class="more-ids" hidden>, {% for code in p.emdbs offset: 6 %}<a href="https://www.ebi.ac.uk/emdb/EMD-{{ code }}">EMD-{{ code }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span> <button type="button" class="more-btn">+{{ p.emdbs.size | minus: 6 }} more</button>
+        {%- endif %}</p>
+      {%- endif %}
       <p class="db-search">Search by DOI:
         <a href="https://www.rcsb.org/search?request={{ rcsb_q | strip | url_encode }}">RCSB PDB</a> ·
         <a href="https://www.ebi.ac.uk/ebisearch/search?db=emdb&query={{ emdb_q | url_encode }}">EMDB</a>
       </p>
-    </details>
+    </div>
     {%- endif %}
     {%- if p.tags %}<p class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
   </div>
@@ -70,6 +79,9 @@ description: "Peer-reviewed papers and preprints by Jan-Hannes Schäfer."
 {%- endfor %}
 
 <script>
+document.querySelectorAll('.more-btn').forEach(b => b.addEventListener('click', () => {
+  b.previousElementSibling.hidden = false; b.remove();
+}));
 (() => {
   const chips = document.querySelectorAll('.filters .chip');
   const pubs = document.querySelectorAll('article.pub');
