@@ -4,6 +4,7 @@ authors: Elias RD, Allen S, Demiralp II, O’Neill RT, **Schäfer JH**, Siems H,
 pub_date: '2025-12-25'
 preprint_doi: 10.64898/2025.12.23.696283
 preprint_server: bioRxiv
+image: /static/img/pub/2025_elias.jpg
 tags:
 - Amyloid & Proteinopathy
 key: false

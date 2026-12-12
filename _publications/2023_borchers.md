@@ -9,6 +9,7 @@ preprint_doi: 10.1101/2023.03.01.530579
 preprint_server: bioRxiv
 pmid: 37463208
 pmcid: PMC10372576
+image: /static/img/pub/2023_borchers.jpg
 tags:
 - Membrane Trafficking
 key: false

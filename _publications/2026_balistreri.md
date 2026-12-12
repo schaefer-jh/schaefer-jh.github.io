@@ -4,6 +4,7 @@ authors: Balistreri A, Turner N, Compher J, Almaraz M, Prabhavalkar A, Chittal S
 pub_date: '2026-05-14'
 preprint_doi: 10.64898/2026.05.13.724352
 preprint_server: bioRxiv
+image: /static/img/pub/2026_balistreri.jpg
 tags:
 - Amyloid & Proteinopathy
 - Cryo-ET & Cellular Context
