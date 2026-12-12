@@ -1,4 +1,4 @@
-# jhschaefer.de
+# Website
 
 Personal (and future lab) website of Jan-Hannes Schäfer. Jekyll 4, no CSS framework,
 built and deployed by GitHub Actions. Design follows the
