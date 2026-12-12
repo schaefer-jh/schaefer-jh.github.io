@@ -6,12 +6,19 @@ banner: /static/img/research/banner-ttr.jpg
 description: "Blender renders of cryo-EM structures by Jan-Hannes Schäfer."
 ---
 
-Scientific illustration is part of how I communicate structures. Images may be reused for
-non-commercial teaching with attribution; please ask for anything else.
+<p>Scientific illustration is part of how I communicate structures. Images may be reused for
+non-commercial teaching with attribution; please ask for anything else.</p>
 
-{% assign items = site.data.gallery %}
-<div class="gallery">
+{% assign items = site.data.gallery | sort: "date" | reverse %}
+{% assign current_year = "" %}
 {%- for g in items %}
+  {%- assign year = g.date | date: "%Y" %}
+  {%- if year != current_year %}
+  {%- unless forloop.first %}</div>{% endunless %}
+<h2 class="year">{{ year }}</h2>
+<div class="gallery">
+  {%- assign current_year = year %}
+  {%- endif %}
   <figure>
     <a href="{{ g.image }}"><img src="{{ g.image }}" alt="{{ g.caption }}" loading="lazy"></a>
     <figcaption>{{ g.caption }}{% if g.paper %} · <a href="/publications/#{{ g.paper }}">paper</a>{% endif %}</figcaption>

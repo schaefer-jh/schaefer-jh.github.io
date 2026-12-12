@@ -1,46 +1,58 @@
-# Gallery images. `paper` is the file name (without .md) in _publications/.
-- image: /static/img/gallery/cersyn-blender-three-liposome-top-final.jpg
-  caption: "Ceramide synthase in liposomes"
-  paper: 2024_schaefer
-- image: /static/img/gallery/spots-combined.jpg
-  caption: "The SPOTS complex"
-  paper: 2023_schaefer
-- image: /static/img/gallery/spot-orm2-glacier-ceramides.jpg
-  caption: "SPOTS with Orm2 and ceramides"
-  paper: 2024_koerner
-- image: /static/img/gallery/attr-amyloid-promo-art3.jpg
-  caption: "Transthyretin amyloid"
-  paper: 2026_donnelly
-- image: /static/img/gallery/ttr-acidc-unfolding-pathway.jpg
-  caption: "An alternative TTR unfolding pathway"
-  paper: 2026_jaeger
+# Gallery images, shown newest first, grouped by year. `paper` is the file name (without .md)
+# in _publications/; `date` (YYYY-MM-DD) sets the order and the year heading.
 - image: /static/img/gallery/phagetail-blender-2.jpg
   caption: "Tailocins: phage-tail-like contaminants in amyloid preparations"
   paper: 2026_schaefer
+  date: 2026-12-01
 - image: /static/img/gallery/tom70-maf1-memebrane-blender.jpg
   caption: "A parasite effector at the mitochondrial membrane"
   paper: 2026_straub
+  date: 2026-11-18
 - image: /static/img/gallery/fap-blender-v2.jpg
   caption: "FapB functional amyloid"
   paper: 2026_tunc
+  date: 2026-10-03
+- image: /static/img/gallery/ttr-acidc-unfolding-pathway.jpg
+  caption: "An alternative TTR unfolding pathway"
+  paper: 2026_jaeger
+  date: 2026-09-08
 - image: /static/img/gallery/coverart-p450-ritonavir-blender-v2.jpg
   caption: "CYP3A4 with ritonavir"
   paper: 2026_orta
-- image: /static/img/gallery/tlr4-render-v4.jpg
-  caption: "TIRAP filaments in TLR4 signaling"
-  paper: 2025_felker
-- image: /static/img/gallery/gcase-limp2-membrane.jpg
-  caption: "GCase bound to LIMP-2"
-  paper: 2025_dobert
-- image: /static/img/gallery/pgp-blender-of-if-vera.jpg
-  caption: "P-glycoprotein, outward- and inward-facing"
-  paper: 2026_kamel
-- image: /static/img/gallery/mcb-blender.jpg
-  caption: "Mon1–Ccz1–Bulli"
-  paper: 2023_herrmann
+  date: 2026-09-02
+- image: /static/img/gallery/attr-amyloid-promo-art3.jpg
+  caption: "Transthyretin amyloid"
+  paper: 2026_donnelly
+  date: 2026-05-19
 - image: /static/img/gallery/dm-ha-trimer.jpg
   caption: "Hemagglutinin trimer in DM"
   paper: 2026_rafiq
-- image: /static/img/gallery/fuzzy-inturned-rab23.jpg
-  caption: "Fuzzy-Inturned and Rab23 on liposomes"
-  paper: 2025_wilmes
+  date: 2026-04-05
+- image: /static/img/gallery/pgp-blender-of-if-vera.jpg
+  caption: "P-glycoprotein, outward- and inward-facing"
+  paper: 2026_kamel
+  date: 2026-03-15
+- image: /static/img/gallery/tlr4-render-v4.jpg
+  caption: "TIRAP filaments in TLR4 signaling"
+  paper: 2025_felker
+  date: 2025-12-16
+- image: /static/img/gallery/gcase-limp2-membrane.jpg
+  caption: "GCase bound to LIMP-2"
+  paper: 2025_dobert
+  date: 2025-03-30
+- image: /static/img/gallery/cersyn-blender-three-liposome-top-final.jpg
+  caption: "Ceramide synthase in liposomes"
+  paper: 2024_schaefer
+  date: 2024-11-11
+- image: /static/img/gallery/spot-orm2-glacier-ceramides.jpg
+  caption: "SPOTS with Orm2 and ceramides"
+  paper: 2024_koerner
+  date: 2024-08-01
+- image: /static/img/gallery/spots-combined.jpg
+  caption: "The SPOTS complex"
+  paper: 2023_schaefer
+  date: 2023-10-04
+- image: /static/img/gallery/mcb-blender.jpg
+  caption: "Mon1–Ccz1–Bulli"
+  paper: 2023_herrmann
+  date: 2023-05-08
