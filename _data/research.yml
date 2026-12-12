@@ -11,6 +11,18 @@
     Key work: [cardiac ATTR tissue](/publications/#2026_donnelly) ·
     [TTR denaturation pathway](/publications/#2026_jaeger) ·
     [tailocin contaminants](/publications/#2026_schaefer)
+- title: Cryo-EM methods
+  image: /static/img/gallery/dm-ha-trimer.jpg
+  alt: Render of a protein embedded in detergent at the air-water interface
+  text: |
+    Difficult samples need better tools. I developed surface-modification and detergent strategies
+    that overcome preferred particle orientation, led development of the CNN-based **CryoSift**
+    for automated 2D class selection, and published a practical guide to **helical reconstruction of
+    amyloids in cryoSPARC**.
+
+    Key work: [DM at the air–water interface](/publications/#2026_rafiq) ·
+    [CryoSift](/publications/#2025_schaefer) ·
+    [helical reconstruction](/publications/#2026_schaefer_2) · [Software →](/software/)
 - title: Membrane machines of lipid metabolism
   image: /static/img/gallery/spot-orm2-glacier-ceramides.jpg
   alt: Render of the SPOTS complex with ceramides
@@ -34,15 +46,3 @@
 
     Key work: [TIRAP filaments](/publications/#2025_felker) ·
     [Mon1–Ccz1–Bulli](/publications/#2023_herrmann)
-- title: Cryo-EM methods
-  image: /static/img/gallery/dm-ha-trimer.jpg
-  alt: Render of a protein embedded in detergent at the air-water interface
-  text: |
-    Difficult samples need better tools. I developed surface-modification and detergent strategies
-    that overcome preferred particle orientation, led development of the CNN-based **CryoSift**
-    for automated 2D class selection, and published a practical guide to **helical reconstruction of
-    amyloids in cryoSPARC**.
-
-    Key work: [DM at the air–water interface](/publications/#2026_rafiq) ·
-    [CryoSift](/publications/#2025_schaefer) ·
-    [helical reconstruction](/publications/#2026_schaefer_2) · [Software →](/software/)
