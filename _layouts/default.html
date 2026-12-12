@@ -67,19 +67,14 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="footer-logo" href="/" aria-label="Home">{% include logo-full.svg %}</a>
-      <div class="footer-contact">
-        <strong>{{ site.author }}</strong><br>
-        {{ site.data.profile.institution }}<br>
-        {{ site.data.profile.email }}
-      </div>
+      <div class="footer-note">This website is open source and available on <a href="https://github.com/schaefer-jh/schaefer-jh.github.io">GitHub</a>.</div>
       <div class="footer-links">
+        <a href="https://www.scripps.edu" target="_blank" rel="noopener">Scripps Research</a>
         {%- for l in site.data.profile.links %}
         <a href="{{ l.url }}" rel="me noopener" target="_blank">{{ l.name }}</a>
         {%- endfor %}
       </div>
     </div>
-    <div class="wrap footer-note">This website is open source and available on <a href="https://github.com/schaefer-jh/schaefer-jh.github.io">GitHub</a>.</div>
   </footer>
   <script>
     const b = document.querySelector('.nav-toggle'), n = document.getElementById('nav');

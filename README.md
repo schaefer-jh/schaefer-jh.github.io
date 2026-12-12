@@ -19,7 +19,7 @@ built and deployed by GitHub Actions. Design follows the
 | News | `_news/*.md` (one short file per item) |
 | Gallery | `_data/gallery.yml`, images in `static/img/gallery/` |
 | Lab members (when lab_mode is on) | `_members/*.md` |
-| Logo (header glasses, footer full logo) | `_includes/logo-glasses.svg`, `_includes/logo-full.svg` |
+| Logo (header glasses) | `_includes/logo-glasses.svg` |
 | Favicon | `favicon.ico`, `static/img/favicon.svg`, `static/img/apple-touch-icon.png` |
 | Hidden pages (Join, People) | `published: false` in their front matter |
 | CV PDF | `static/pdf/JHSchaefer_CV.pdf` (button appears when the file exists) |
