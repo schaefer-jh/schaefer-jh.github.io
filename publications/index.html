@@ -22,7 +22,7 @@ description: "Peer-reviewed papers and preprints by Jan-Hannes Schäfer."
   {%- endif %}
 <article class="pub" id="{{ p.slug }}" data-key="{{ p.key | default: false }}" data-tags="{{ p.tags | join: '|' }}" data-year="{{ year }}">
   <div class="pub-img">
-    {%- if p.image %}<img src="{{ p.image }}" alt="Key figure: {{ p.title | markdownify | strip_html | strip }}" loading="lazy">{% else %}<div class="pub-noimg" aria-hidden="true">{% include logo-glasses.svg %}</div>{% endif %}
+    {%- if p.image %}<img src="{{ p.image }}" alt="Key figure: {{ p.title | markdownify | strip_html | strip }}" loading="lazy">{% else %}<div class="pub-noimg" aria-hidden="true">{% include logo-mark.svg %}</div>{% endif %}
     {%- if p.image_credit %}<span class="img-credit">{{ p.image_credit }}</span>{% endif %}
   </div>
   <div class="pub-body">

@@ -39,7 +39,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="/"><span class="brand-logo">{% include logo-glasses.svg %}</span>{{ brand }}</a>
+      <a class="brand" href="/" aria-label="{{ brand }}"><span class="brand-logo">{% include logo-mark.svg %}</span><span class="brand-name" aria-hidden="true"><small>{% if site.lab_mode %}The{% else %}Jan-Hannes{% endif %}</small><b>Sch<span class="uml">a</span>fer{% if site.lab_mode %} Lab{% endif %}</b></span></a>
       <button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">&#9776;</button>
       <nav id="nav" class="nav">
         {%- for link in site.data.navigation %}

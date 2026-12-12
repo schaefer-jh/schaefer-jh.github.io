@@ -13,13 +13,13 @@ built and deployed by GitHub Actions. Design follows the
 | Email, address, profile links, headshot | `_data/profile.yml` |
 | Navigation | `_data/navigation.yml` |
 | Home page text | `index.md` |
-| Research themes | `_data/research.yml` (+ intro in `research/index.md`) |
+| Research themes | `_data/research.yml` (+ intro in `research/index.html`) |
 | Publications | `_publications/YYYY_firstauthor.md`, figures in `static/img/pub/` |
 | Publication topic filters | `_data/publication_tags.yml` |
 | News | `_news/*.md` (one short file per item) |
 | Gallery | `_data/gallery.yml`, images in `static/img/gallery/` |
 | Lab members (when lab_mode is on) | `_members/*.md` |
-| Logo (header glasses) | `_includes/logo-glasses.svg` |
+| Logo (header mark; name is styled text) | `_includes/logo-mark.svg`, `.brand-name` in `static/css/site.css` |
 | Favicon | `favicon.ico`, `static/img/favicon.svg`, `static/img/apple-touch-icon.png` |
 | Hidden pages (Join, People) | `published: false` in their front matter |
 | CV PDF | `static/pdf/JHSchaefer_CV.pdf` (button appears when the file exists) |
