@@ -9,6 +9,7 @@ tags:
 - Cryo-EM Methods
 key: false
 note: Under revision at Nat. Commun.
+collaborators: false
 pdbs:
 - 9ZBV
 emdbs:

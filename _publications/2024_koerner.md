@@ -13,6 +13,8 @@ tags:
 - Lipid Metabolism
 - Membrane Proteins
 key: true
+collaborators:
+- Florian Fröhlich
 pdbs:
 - 8QOF
 - 8QOG

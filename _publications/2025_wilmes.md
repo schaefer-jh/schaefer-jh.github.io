@@ -11,6 +11,8 @@ image: /static/img/pub/2025_wilmes.jpg
 tags:
 - Membrane Trafficking
 key: false
+collaborators:
+- Daniel Kümmel
 pdbs:
 - 9RS6
 - 9RS7

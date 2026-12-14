@@ -100,6 +100,7 @@ h2.year { border-bottom: 2px solid var(--line); padding-bottom: .25rem; margin-t
 .authors strong { color: var(--ink); }
 .venue { font-size: .95rem; }
 .note { color: #8a5a00; }
+.collab { font-size: .9rem; color: var(--muted); margin-top: .15rem; }
 .pub-links { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .9rem; margin-top: .4rem !important; }
 .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem !important; }
 .tags span { font-size: .75rem; background: var(--bg-soft); color: var(--muted); padding: .1rem .5rem; border-radius: 4px; }

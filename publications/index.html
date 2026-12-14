@@ -32,6 +32,16 @@ description: "Peer-reviewed papers and preprints by Jan-Hannes Schäfer."
       {%- if p.journal %}<em>{{ p.journal }}</em>{% if p.citation %} {{ p.citation }}{% endif %}{% else %}<em>{{ p.preprint_server | default: "Preprint" }}</em>{% endif %}, {{ year }}
       {%- if p.note %} · <span class="note">{{ p.note }}</span>{% endif %}
     </p>
+    {%- comment %} Collaborating labs; a person shows once the institution is known (see scripts/collaborators.py). {% endcomment %}
+    {%- assign collabs = "" | split: "" %}
+    {%- for name in p.collaborators %}{% if site.data.collaborators[name].institution %}{% assign collabs = collabs | push: name %}{% endif %}{% endfor %}
+    {%- if collabs.size > 0 %}
+    <p class="collab">In collaboration with
+      {%- for name in collabs %}{% assign c = site.data.collaborators[name] %}
+      {{ name }}, {{ c.institution }}{% if c.url and c.url != "" %}, <a href="{{ c.url }}">lab website</a>{% endif %}{% unless forloop.last %};{% endunless %}
+      {%- endfor %}
+    </p>
+    {%- endif %}
     <p class="pub-links">
       {%- if p.doi %}<a href="https://doi.org/{{ p.doi }}">Journal</a>{% endif %}
       {%- if p.preprint_doi %}<a href="https://doi.org/{{ p.preprint_doi }}">{{ p.preprint_server | default: "Preprint" }}</a>{% endif %}

@@ -9,6 +9,8 @@ tags:
 - Cryo-ET & Cellular Context
 key: false
 note: Under revision at Nat. Commun.
+collaborators:
+- Lena Pernas
 pdbs:
 - 9P0I
 emdbs:

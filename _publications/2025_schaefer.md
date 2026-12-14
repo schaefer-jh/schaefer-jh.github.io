@@ -13,4 +13,7 @@ image: /static/img/pub/2025_schaefer.jpg
 tags:
 - Cryo-EM Methods
 key: true
+collaborators:
+- Scott Stagg
+- Michael Cianfrocco
 ---

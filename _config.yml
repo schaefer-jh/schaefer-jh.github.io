@@ -14,6 +14,8 @@ author: "Jan-Hannes Schäfer"
 # Name variants that get bolded in author lists by scripts/add_publication.py
 self_names: ["Schäfer", "Schaefer", "Schafer"]
 self_orcid: "0000-0001-8163-1629"
+# Supervisors (surnames): never listed as collaborating labs on publications
+supervisors: ["Lander", "Kelly", "Grotjahn", "Moeller"]
 
 permalink: pretty
 markdown: kramdown

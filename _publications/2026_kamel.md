@@ -9,4 +9,5 @@ tags:
 - Membrane Proteins
 key: false
 note: Under revision at Structure
+collaborators: false
 ---

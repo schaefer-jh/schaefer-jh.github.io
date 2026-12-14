@@ -13,4 +13,7 @@ image: /static/img/pub/2025_khoshbin.jpg
 tags:
 - Cryo-EM Methods
 key: false
+collaborators:
+- Michael Cianfrocco
+- Scott Stagg
 ---

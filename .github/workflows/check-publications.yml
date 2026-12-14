@@ -1,6 +1,7 @@
 name: Check for new publications
 
-# Every Monday: add newly released PDB/EMDB entries, compare ORCID with the website,
+# Every Monday: add newly released PDB/EMDB entries and collaborating labs, compare ORCID
+# with the website, list collaborators that need details,
 # and look for preprints that got published.
 # Opens (or updates) one issue labeled "publications", so GitHub emails you. Close it when done.
 
@@ -28,16 +29,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python scripts/add_publication.py --refresh-structures | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/collaborators.py --no-ask | tee -a "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _publications
+          git add _publications _data/collaborators.yml
           if ! git diff --cached --quiet; then
-            git commit -m "Update PDB/EMDB entries"
+            git commit -m "Update PDB/EMDB entries and collaborating labs"
             git push
             gh workflow run pages.yml --ref main
           fi
       - name: Compare ORCID with the site
-        run: python scripts/check_orcid.py > report.md
+        run: |
+          python scripts/check_orcid.py > report.md
+          python scripts/collaborators.py --report > collab.md
+          if [ -s report.md ] && grep -q . collab.md; then echo >> report.md; fi
+          cat collab.md >> report.md
+          if ! grep -q . report.md; then : > report.md; fi
       - name: Open or update issue
         env:
           GH_TOKEN: ${{ github.token }}

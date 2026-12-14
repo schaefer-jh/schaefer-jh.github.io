@@ -9,4 +9,5 @@ tags:
 - Amyloid & Proteinopathy
 key: false
 note: Under revision at Nat. Chem. Biol.
+collaborators: false
 ---

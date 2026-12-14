@@ -11,6 +11,8 @@ image: /static/img/pub/2026_jaeger.jpg
 tags:
 - Amyloid & Proteinopathy
 key: false
+collaborators:
+- Martin Gruebele
 pdbs:
 - 9ZDY
 emdbs:

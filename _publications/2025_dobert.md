@@ -12,6 +12,9 @@ tags:
 - Lipid Metabolism
 - Membrane Proteins
 key: false
+collaborators:
+- Friederike Zunke
+- Philipp Arnold
 pdbs:
 - 9FJF
 emdbs:
