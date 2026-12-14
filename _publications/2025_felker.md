@@ -9,6 +9,4 @@ tags:
 - Immune Signaling
 key: true
 note: Under revision at Nat. Commun.
-collaborators:
-- Arthur Felker
 ---

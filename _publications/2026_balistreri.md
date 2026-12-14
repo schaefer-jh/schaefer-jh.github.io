@@ -10,5 +10,4 @@ tags:
 - Cryo-ET & Cellular Context
 key: false
 note: Accepted at J. Neurochem.
-collaborators: false
 ---

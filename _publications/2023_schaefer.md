@@ -14,8 +14,6 @@ tags:
 - Lipid Metabolism
 - Membrane Proteins
 key: true
-collaborators:
-- Florian Fröhlich
 pdbs:
 - 8C80
 - 8C81

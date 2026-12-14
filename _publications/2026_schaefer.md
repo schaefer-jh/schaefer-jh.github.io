@@ -12,7 +12,6 @@ tags:
 - Amyloid & Proteinopathy
 - Cryo-EM Methods
 key: true
-collaborators: false
 pdbs:
 - 11OK
 emdbs:

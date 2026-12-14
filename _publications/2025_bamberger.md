@@ -11,6 +11,4 @@ image: /static/img/pub/2025_bamberger.jpg
 tags:
 - Amyloid & Proteinopathy
 key: false
-collaborators:
-- John Yates
 ---

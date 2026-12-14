@@ -13,7 +13,4 @@ image: /static/img/pub/2023_borchers.jpg
 tags:
 - Membrane Trafficking
 key: false
-collaborators:
-- Christian Ungermann
-- Lars Langemeyer
 ---

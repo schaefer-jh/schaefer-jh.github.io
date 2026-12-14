@@ -15,8 +15,6 @@ What it does
     instead of creating a duplicate. Your image, tags and notes are kept.
   * Looks up PMID/PMCID when PubMed knows the paper.
   * Finds deposited structures via EBI (PDBe, EMDB) by PubMed ID and DOI, plus RCSB by DOI.
-  * Adds the collaborating lab (corresponding author, not you or your supervisors), see
-    scripts/collaborators.py.
   * Copies the figure to static/img/pub/, resized to at most 1000 px wide (JPEG unless transparent).
 
 Inbox mode: name an image after the DOI with the "/" replaced by "_"
@@ -47,7 +45,7 @@ UA = "jekyll-site-publication-script/1.0 (mailto:none)"
 FIELD_ORDER = [
     "title", "authors", "journal", "citation", "pub_date", "doi", "preprint_doi",
     "preprint_server", "pmid", "pmcid", "image", "tags", "key", "note", "pdf",
-    "collaborators", "pdbs", "emdbs", "empiar", "github", "links",
+    "pdbs", "emdbs", "empiar", "github", "links",
 ]
 
 
@@ -400,16 +398,6 @@ def add(doi, image=None, tags=None, key=None, note=None, equal=(), corresponding
     write_entry(path, fm, body)
     if not quiet:
         print(f"{action}: {path.relative_to(ROOT)}  ({fm['title'][:70]})")
-    if "collaborators" not in fm:
-        try:  # collaborating lab (corresponding author); asks at the terminal if it can't tell
-            import collaborators
-            _, problems = collaborators.run(stems=[path.stem], quiet=quiet)
-            people = collaborators.load_people()
-            r = collaborators.report({k: people[k] for k in collaborators.missing_details(people)}, problems)
-            if r and not quiet:
-                print(r)
-        except Exception as e:
-            print(f"  (collaborator lookup failed: {e})", file=sys.stderr)
     return path, action
 
 

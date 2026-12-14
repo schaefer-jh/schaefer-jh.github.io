@@ -16,7 +16,6 @@ built and deployed by GitHub Actions. Design follows the
 | Research themes | `_data/research.yml` (+ intro in `research/index.html`) |
 | Publications | `_publications/YYYY_firstauthor.md`, figures in `static/img/pub/` |
 | Publication topic filters | `_data/publication_tags.yml` |
-| Collaborating labs on publications | `_data/collaborators.yml` (+ `collaborators:` in each paper) |
 | News | `_news/*.md` (one short file per item) |
 | Gallery | `_data/gallery.yml`, images in `static/img/gallery/` |
 | Lab members (when lab_mode is on) | `_members/*.md` |
@@ -47,15 +46,7 @@ a paper whose preprint is already listed updates that entry** instead of duplica
 your figure and tags. Afterwards you can hand-edit the file, e.g. add `&#42;` (equal contribution),
 `empiar:`, `github:`, `links:` or `image_credit:` (shown under a figure taken from a journal).
 
-**Collaborating labs.** Each paper shows its collaborating lab ("In collaboration with Lena Pernas,
-UCLA, lab website"): the corresponding authors, minus you and the `supervisors` in `_config.yml`.
-`scripts/collaborators.py` reads them from bioRxiv and Europe PMC, shortens the institution with ROR,
-and takes the lab website from the person's ORCID record. What it cannot find, it asks for at the
-terminal (`.venv/bin/python scripts/collaborators.py`) or lists in the weekly issue. Fix or add
-details in `_data/collaborators.yml` (`url: ''` = no website, stop asking); `collaborators: false` in
-a paper means none.
-
-Every Monday, *Check for new publications* adds newly released PDB/EMDB entries and collaborating labs, compares the site
+Every Monday, *Check for new publications* adds newly released PDB/EMDB entries, compares the site
 with ORCID, and opens an issue listing missing papers and preprints that have since been published.
 
 ## Preview locally

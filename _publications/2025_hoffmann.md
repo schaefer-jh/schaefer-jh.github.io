@@ -12,7 +12,6 @@ image: /static/img/pub/2025_hoffmann.jpg
 tags:
 - Membrane Proteins
 key: false
-collaborators: false
 pdbs:
 - 9FUQ
 - 9FUR
