@@ -117,7 +117,7 @@ h2.year { border-bottom: 2px solid var(--line); padding-bottom: .25rem; margin-t
 .gallery img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--radius); }
 .gallery figcaption { font-size: .88rem; color: var(--muted); padding-top: .3rem; }
 
-/* --- generic cards (software, cv) --- */
+/* --- generic cards (tools, cv) --- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
 .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
 .card h3 { margin-top: 0; }

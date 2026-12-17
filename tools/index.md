@@ -1,6 +1,6 @@
 ---
-title: Software & Methods
-heading: Software & Methods
+title: Tools & Methods
+heading: Tools & Methods
 description: "Cryo-EM tools and protocols: CryoSift, helical reconstruction in cryoSPARC, Magellon, DM."
 ---
 

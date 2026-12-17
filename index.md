@@ -19,6 +19,6 @@ from patient-derived fibrils to the proteins that bind amyloid as it forms.
 Before that, I solved structures of membrane-embedded enzymes of **sphingolipid biosynthesis**
 during my PhD with [Arne Moeller](https://moeller-lab.com/) (University of Osnabrück), and developed
 cryo-EM methods with [Gabriel Lander](https://www.lander-lab.com/) at Scripps, including the
-neural-network tool [CryoSift](/software/) for automated 2D class selection.
+neural-network tool [CryoSift](/tools/) for automated 2D class selection.
 
 [More about my research →](/research/)
